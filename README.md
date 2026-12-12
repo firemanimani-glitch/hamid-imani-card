@@ -12,6 +12,12 @@ https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/index.html
 - تصویر PNG با رزولوشن بالا: `image.html`
 - فایل GIF متحرک: `gif.html`
 
+## لینک‌های عمومی (بدون پیام «private»)
+
+- کارت: https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/index.html
+- GIF: https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/gif.html
+- تصویر PNG: https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/image.html
+
 ## فعال‌کردن آدرس github.io (یک‌بار)
 
 1. به https://github.com/firemanimani-glitch/hamid-imani-card/settings/pages برو.

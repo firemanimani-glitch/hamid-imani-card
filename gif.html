@@ -114,9 +114,9 @@
 import { GIFEncoder, quantize, applyPalette } from "./vendor/gifenc.esm.js";
 import { cardSize, preload, drawCard } from "./card-render.js";
 
-const K = 6.6;                /* پیکسل بر میلی‌متر */
-const FRAMES = 24;             /* تعداد فریم‌ها */
-const DELAY = 70;              /* میلی‌ثانیه بین فریم‌ها */
+const K = 11;                 /* پیکسل بر میلی‌متر — رزولوشن بالا */
+const FRAMES = 16;             /* تعداد فریم‌ها */
+const DELAY = 90;              /* میلی‌ثانیه بین فریم‌ها */
 const { W, H } = cardSize(K);
 
 const canvas = document.createElement("canvas");
