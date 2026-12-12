@@ -10,6 +10,7 @@ https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/index.html
 
 - نسخهٔ چاپی کارت (۸۵×۵۵ میلی‌متر): `card.html`
 - تصویر PNG با رزولوشن بالا: `image.html`
+- فایل GIF متحرک: `gif.html`
 
 ## فعال‌کردن آدرس github.io (یک‌بار)
 

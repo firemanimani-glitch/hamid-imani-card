@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارت ویزیت — فایل GIF</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0b0d10;
+    color: #e9e4dc;
+    font-family: "Vazirmatn", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #0d1014;
+    border-bottom: 1px solid rgba(226, 165, 66, 0.18);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid rgba(226, 165, 66, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: #f7f2e9;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn--solid {
+    border-color: transparent;
+    background: linear-gradient(150deg, #f8d79b, #e2a542);
+    color: #1a1104;
+  }
+
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  main {
+    padding: 22px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .shot {
+    display: block;
+    width: 85mm;
+    max-width: 100%;
+    height: auto;
+    border-radius: 2mm;
+    box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.8);
+  }
+
+  .placeholder {
+    width: 85mm;
+    max-width: 100%;
+    aspect-ratio: 85 / 55;
+    border-radius: 2mm;
+    background:
+      linear-gradient(150deg, rgba(226, 165, 66, 0.12), rgba(207, 31, 40, 0.06)),
+      #12161c;
+    display: grid;
+    place-items: center;
+    color: #8d8a86;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .meta {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: #8d8a86;
+    text-align: center;
+    max-width: 320px;
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="btn btn--solid" id="download" href="#" download="hamid-imani-card.gif" aria-disabled="true">دانلود GIF</a>
+  <a class="btn" href="image.html">تصویر PNG</a>
+  <a class="btn" href="index.html">بازگشت به کارت</a>
+</header>
+
+<main>
+  <div id="holder"><div class="placeholder">در حال ساخت GIF…</div></div>
+  <p class="meta" id="meta">چند ثانیه صبر کن؛ فریم‌ها یکی‌یکی ساخته می‌شوند.</p>
+</main>
+
+<script type="module">
+import { GIFEncoder, quantize, applyPalette } from "./vendor/gifenc.esm.js";
+import { cardSize, preload, drawCard } from "./card-render.js";
+
+const K = 6.6;                /* پیکسل بر میلی‌متر */
+const FRAMES = 24;             /* تعداد فریم‌ها */
+const DELAY = 70;              /* میلی‌ثانیه بین فریم‌ها */
+const { W, H } = cardSize(K);
+
+const canvas = document.createElement("canvas");
+canvas.width = W;
+canvas.height = H;
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+const holder = document.getElementById("holder");
+const meta = document.getElementById("meta");
+const download = document.getElementById("download");
+
+const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+(async () => {
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await Promise.all([
+        document.fonts.load('500 20px "Vazirmatn"'),
+        document.fonts.load('600 20px "Vazirmatn"'),
+        document.fonts.load('700 20px "Vazirmatn"'),
+        document.fonts.load('800 20px "Vazirmatn"'),
+      ]);
+      await document.fonts.ready;
+    }
+
+    const imgs = await preload(K);
+
+    drawCard(canvas, K, 0, imgs);
+    const firstFrame = ctx.getImageData(0, 0, W, H).data;
+    const palette = quantize(firstFrame, 256);
+
+    const gif = GIFEncoder();
+
+    for (let i = 0; i < FRAMES; i += 1) {
+      drawCard(canvas, K, i / FRAMES, imgs);
+
+      const frame = ctx.getImageData(0, 0, W, H).data;
+      const index = applyPalette(frame, palette);
+
+      if (i === 0) {
+        gif.writeFrame(index, W, H, { palette, delay: DELAY, repeat: 0 });
+      } else {
+        gif.writeFrame(index, W, H, { delay: DELAY });
+      }
+
+      meta.textContent = "ساخت فریم " + (i + 1) + " از " + FRAMES + "…";
+      await tick();
+    }
+
+    gif.finish();
+
+    const blob = new Blob([gif.bytes()], { type: "image/gif" });
+    const url = URL.createObjectURL(blob);
+
+    const img = new Image();
+    img.src = url;
+    img.className = "shot";
+    img.alt = "کارت ویزیت حمید ایمانی";
+    holder.innerHTML = "";
+    holder.appendChild(img);
+
+    download.href = url;
+    download.removeAttribute("aria-disabled");
+    meta.innerHTML =
+      "GIF آماده است: " +
+      W +
+      " × " +
+      H +
+      " پیکسل · " +
+      FRAMES +
+      " فریم · " +
+      Math.round(blob.size / 1024) +
+      " کیلوبایت.<br>" +
+      "«دانلود GIF» را بزن یا انگشت را روی تصویر نگه دار و «Save Image» را انتخاب کن.";
+  } catch (error) {
+    meta.textContent = "ساخت GIF انجام نشد. صفحه را دوباره باز کن.";
+  }
+})();
+</script>
+
+</body>
+</html>
