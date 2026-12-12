@@ -4,26 +4,19 @@
 
 ## لینک مستقیم کارت
 
-https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/index.html
+https://firemanimani-glitch.github.io/hamid-imani-card/
 
 ## نسخه‌های دیگر
 
-- نسخهٔ چاپی کارت (۸۵×۵۵ میلی‌متر): `card.html`
-- تصویر PNG با رزولوشن بالا: `image.html`
-- فایل GIF متحرک: `gif.html`
+- کارت دیجیتال: `index.html` → https://firemanimani-glitch.github.io/hamid-imani-card/
+- نسخهٔ چاپی کارت (۸۵×۵۵ میلی‌متر): `card.html` → https://firemanimani-glitch.github.io/hamid-imani-card/card.html
+- تصویر PNG با رزولوشن بالا: `image.html` → https://firemanimani-glitch.github.io/hamid-imani-card/image.html
+- فایل GIF متحرک: `gif.html` → https://firemanimani-glitch.github.io/hamid-imani-card/gif.html
 
-## لینک‌های عمومی (بدون پیام «private»)
+## نکتهٔ لینک
 
-- کارت: https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/index.html
-- GIF: https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/gif.html
-- تصویر PNG: https://raw.githack.com/firemanimani-glitch/hamid-imani-card/main/image.html
-
-## فعال‌کردن آدرس github.io (یک‌بار)
-
-1. به https://github.com/firemanimani-glitch/hamid-imani-card/settings/pages برو.
-2. در «Build and deployment» گزینهٔ Source را روی «Deploy from a branch» بگذار.
-3. Branch را «main» و پوشه را «/(root)» انتخاب کن و Save بزن.
-4. یک دقیقه بعد کارت روی این آدرس باز می‌شود: https://firemanimani-glitch.github.io/hamid-imani-card/
+آدرس باید با نام مخزن تمام شود: `...github.io/hamid-imani-card/`
+بدون این بخش (آدرس ریشه)، گیت‌هاب خطای 404 نشان می‌دهد.
 
 ## فونت
 
