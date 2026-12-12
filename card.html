@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارت ویزیت — حمید ایمانی</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --red: #cf1f28;
+    --red-dark: #8f1016;
+    --red-light: #ee4044;
+    --gold: #c8a24c;
+    --gold-deep: #a5801f;
+    --gold-light: #e8d3a0;
+    --ink: #14171d;
+    --muted: #6d7480;
+    --paper: #ffffff;
+    --hair: rgba(200, 162, 76, 0.42);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0b0d10;
+    font-family: "Vazirmatn", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .stage {
+    display: flex;
+    justify-content: center;
+    padding: 24px 14px 36px;
+  }
+
+  /* ==================== کارت ==================== */
+  .card {
+    position: relative;
+    width: 85mm;
+    height: 55mm;
+    overflow: hidden;
+    border-radius: 2mm;
+    color: var(--ink);
+    background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 62%, #f6f7f9 100%);
+    box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.3);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* بافت خط‌چین بسیار محو روی زمینه سفید */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: repeating-linear-gradient(135deg, rgba(20, 23, 29, 0.032) 0 1px, transparent 1px 5px);
+    pointer-events: none;
+  }
+
+  /* بافت نشان‌های محو روی زمینه سفید */
+  .tex {
+    position: absolute;
+    left: 31mm;
+    top: 0;
+    width: 54mm;
+    height: 45.5mm;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* نشان بزرگ محو */
+  .ghost {
+    position: absolute;
+    right: 3.4mm;
+    bottom: 11mm;
+    width: 26mm;
+    height: 26mm;
+    z-index: 0;
+    opacity: 0.055;
+    pointer-events: none;
+  }
+
+  /* قاب نازک طلایی */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 1.5mm;
+    z-index: 5;
+    border: 0.12mm solid rgba(200, 162, 76, 0.3);
+    border-radius: 1.2mm;
+    pointer-events: none;
+  }
+
+  /* گوشه بالای راست */
+  .corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 13mm;
+    height: 13mm;
+    z-index: 1;
+    background: linear-gradient(225deg, rgba(207, 31, 40, 0.14), rgba(207, 31, 40, 0));
+    clip-path: polygon(100% 0, 12% 0, 100% 88%);
+    pointer-events: none;
+  }
+
+  /* --- پنل تصویر --- */
+  .art {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 31mm;
+    height: 55mm;
+    z-index: 1;
+  }
+
+  .art-fade {
+    position: absolute;
+    top: 0;
+    left: 28mm;
+    width: 4mm;
+    height: 55mm;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(11, 13, 17, 0.35), rgba(11, 13, 17, 0));
+    pointer-events: none;
+  }
+
+  /* خط قرمز نازک روی لبه تصویر */
+  .seam {
+    position: absolute;
+    left: 31mm;
+    top: 0;
+    bottom: 9.5mm;
+    width: 0.55mm;
+    z-index: 2;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 16%, var(--red) 34%, rgba(207, 31, 40, 0) 100%);
+  }
+
+  /* --- ستون متن --- */
+  .body {
+    position: absolute;
+    left: 31mm;
+    right: 0;
+    top: 0;
+    bottom: 9.5mm;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    padding: 3.1mm 3.4mm 2.2mm 3.2mm;
+    gap: 2.1mm;
+  }
+
+  .id {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.6mm;
+    flex: none;
+    padding-bottom: 1mm;
+    border-bottom: 0.14mm solid rgba(200, 162, 76, 0.45);
+  }
+
+  .id__text { min-width: 0; }
+
+  .name {
+    margin: 0;
+    font-size: 4.85mm;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+
+  .sub {
+    margin: 0.75mm 0 0;
+    font-size: 1.95mm;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.005em;
+  }
+
+  .latin {
+    display: block;
+    margin-top: 0.6mm;
+    font-size: 1.05mm;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    color: var(--gold-deep);
+    white-space: nowrap;
+  }
+
+  .emblem {
+    flex: none;
+    width: 8.4mm;
+    height: 8.4mm;
+    margin-top: 0.2mm;
+  }
+
+  .emblem svg { width: 100%; height: 100%; }
+
+  /* --- روبان قرمز --- */
+  .ribbon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 4.7mm;
+    padding: 0 3.4mm 0 2.2mm;
+    background: linear-gradient(90deg, var(--red-dark) 0%, var(--red) 52%, var(--red-light) 100%);
+    color: #fff;
+    font-size: 1.9mm;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 2.6mm 100%);
+    box-shadow:
+      0 0.5mm 1.4mm rgba(207, 31, 40, 0.22),
+      inset 0 -0.4mm 0 var(--gold);
+  }
+
+  /* --- فهرست خدمات --- */
+  .services {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex: 1;
+  }
+
+  .services li {
+    display: flex;
+    align-items: center;
+    padding: 0.62mm 0;
+    border-top: 0.12mm solid var(--hair);
+    font-size: 1.78mm;
+    font-weight: 500;
+    line-height: 1.15;
+    color: #21252c;
+  }
+
+  .services li:first-child {
+    border-top: 0;
+    padding-top: 0.2mm;
+  }
+
+  .services .txt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* --- نوار پایین --- */
+  .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9.5mm;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2mm;
+    padding: 0 3.4mm 0 3.9mm;
+    background:
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
+      radial-gradient(60% 120% at 100% 50%, rgba(207, 31, 40, 0.22) 0%, rgba(207, 31, 40, 0) 70%),
+      linear-gradient(90deg, #101318 0%, #14171c 45%, #1a1e24 100%);
+    color: #fff;
+  }
+
+  .bar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2.4mm;
+    background: linear-gradient(180deg, var(--red-light), var(--red-dark));
+  }
+
+  .bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0.3mm;
+    background: linear-gradient(90deg, var(--gold-light) 0%, var(--gold) 20%, var(--red) 42%, rgba(207, 31, 40, 0) 80%);
+  }
+
+  .tagline {
+    display: flex;
+    align-items: center;
+    gap: 1.4mm;
+    font-size: 2mm;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .tagline::before {
+    content: "";
+    width: 1.1mm;
+    height: 1.1mm;
+    border-radius: 50%;
+    background: var(--gold-light);
+  }
+
+  .phones {
+    display: flex;
+    align-items: center;
+    gap: 2.8mm;
+    white-space: nowrap;
+  }
+
+  .phones > span {
+    display: flex;
+    align-items: center;
+    gap: 1.1mm;
+    font-size: 1.95mm;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .phones svg {
+    width: 2.3mm;
+    height: 2.3mm;
+    fill: var(--gold-light);
+  }
+
+  @media (max-width: 360px) {
+    .card { transform: scale(0.92); transform-origin: top center; }
+    .stage { padding: 16px 8px 24px; }
+  }
+
+  /* ==================== چاپ ==================== */
+  @media print {
+    @page { size: 85mm 55mm; margin: 0; }
+
+    html, body { background: #fff !important; }
+
+    .stage { display: block; padding: 0; }
+
+    .card {
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+
+  <!-- نشان سپر و شعله -->
+  <symbol id="i-emblem" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="emblemShield" x1="0" y1="0" x2="0.7" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#eff1f4"/>
+      </linearGradient>
+      <linearGradient id="emblemGold" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stop-color="#f0e0b8"/>
+        <stop offset="0.45" stop-color="#c8a24c"/>
+        <stop offset="1" stop-color="#8e6d18"/>
+      </linearGradient>
+      <linearGradient id="emblemFlame" x1="0" y1="1" x2="0.4" y2="0">
+        <stop offset="0" stop-color="#8f1016"/>
+        <stop offset="0.6" stop-color="#cf1f28"/>
+        <stop offset="1" stop-color="#ee4044"/>
+      </linearGradient>
+    </defs>
+    <path d="M50 5 11 21v27c0 25 16 43 39 50 23-7 39-25 39-50V21Z"
+          fill="url(#emblemShield)" stroke="url(#emblemGold)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M50 12.5 17.5 26v22c0 21 13.5 36.5 32.5 43 19-6.5 32.5-22 32.5-43V26Z"
+          fill="none" stroke="#c8a24c" stroke-opacity="0.45" stroke-width="1.6"/>
+    <path d="M50 27c6.5 12.5 16 17 16 28 0 10.5-7.5 18.5-17.5 18.5S31 65.5 31 56c0-9.5 5.5-15.5 11.5-21.5 3.5-3.5 6-5.5 7.5-7.5Z"
+          fill="url(#emblemFlame)"/>
+    <path d="M49 51c-3.5 4.5-5.5 7.5-5.5 11a5.8 5.8 0 0 0 11.6 0c0-3.5-2.5-6.5-5.5-9.5Z"
+          fill="#fff" opacity="0.92"/>
+  </symbol>
+
+  <!-- صحنه: نمای ساختمان + کپسول، شیلنگ و دتکتور -->
+  <symbol id="i-art" viewBox="0 0 124 220">
+    <defs>
+      <linearGradient id="skyGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stop-color="#33404e"/>
+        <stop offset="0.5" stop-color="#161d26"/>
+        <stop offset="1" stop-color="#080b0f"/>
+      </linearGradient>
+      <radialGradient id="glowGrad" cx="0.5" cy="0.55" r="0.5">
+        <stop offset="0" stop-color="#e0413c" stop-opacity="0.55"/>
+        <stop offset="0.6" stop-color="#8f1016" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#8f1016" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7c0b11"/>
+        <stop offset="0.22" stop-color="#c01f26"/>
+        <stop offset="0.42" stop-color="#ee3a3f"/>
+        <stop offset="0.6" stop-color="#c01f26"/>
+        <stop offset="1" stop-color="#6d090f"/>
+      </linearGradient>
+      <linearGradient id="shineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="hoseGrad" x1="0" y1="0" x2="1" y2="0.4">
+        <stop offset="0" stop-color="#cdd4dc"/>
+        <stop offset="0.4" stop-color="#fbfcfd"/>
+        <stop offset="1" stop-color="#aab3bd"/>
+      </linearGradient>
+      <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e2630" stop-opacity="0.95"/>
+        <stop offset="1" stop-color="#070a0e"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="124" height="220" fill="url(#skyGrad)"/>
+    <ellipse cx="64" cy="126" rx="66" ry="96" fill="url(#glowGrad)"/>
+
+    <!-- نمای شیشه‌ای با پرسپکتیو -->
+    <g transform="skewY(-6)" fill="#a9c3da" opacity="0.17">
+      <rect x="6" y="14" width="22" height="13" rx="1.4"/>
+      <rect x="32" y="14" width="22" height="13" rx="1.4"/>
+      <rect x="58" y="14" width="22" height="13" rx="1.4"/>
+      <rect x="84" y="14" width="32" height="13" rx="1.4"/>
+      <rect x="6" y="31" width="22" height="13" rx="1.4"/>
+      <rect x="32" y="31" width="22" height="13" rx="1.4"/>
+      <rect x="58" y="31" width="22" height="13" rx="1.4"/>
+      <rect x="84" y="31" width="32" height="13" rx="1.4"/>
+      <rect x="58" y="48" width="22" height="13" rx="1.4"/>
+      <rect x="84" y="48" width="32" height="13" rx="1.4"/>
+      <rect x="84" y="65" width="32" height="13" rx="1.4"/>
+    </g>
+    <g transform="skewY(-6)" fill="#dceaf7" opacity="0.34">
+      <rect x="9" y="16.5" width="7" height="8" rx="1"/>
+      <rect x="61" y="16.5" width="7" height="8" rx="1"/>
+      <rect x="87" y="33.5" width="9" height="8" rx="1"/>
+      <rect x="61" y="50.5" width="7" height="8" rx="1"/>
+    </g>
+
+    <!-- زمین و بازتاب -->
+    <rect x="0" y="184" width="124" height="36" fill="url(#floorGrad)"/>
+    <path d="M0 198 124 170v50H0Z" fill="#c01f26" opacity="0.18"/>
+    <path d="M0 197.4 124 169.4" stroke="#e8d3a0" stroke-opacity="0.5" stroke-width="1.3"/>
+    <path d="M0 201 124 173" stroke="#e8d3a0" stroke-opacity="0.2" stroke-width="1"/>
+    <rect x="0" y="184" width="124" height="0.7" fill="#e8d3a0" opacity="0.18"/>
+
+    <!-- حلقه شیلنگ -->
+    <g opacity="0.95">
+      <circle cx="88" cy="146" r="27" fill="none" stroke="url(#hoseGrad)" stroke-width="10.5"/>
+      <circle cx="88" cy="146" r="13.5" fill="none" stroke="url(#hoseGrad)" stroke-width="9"/>
+      <circle cx="88" cy="146" r="33" fill="none" stroke="#000" stroke-opacity="0.28" stroke-width="1.2"/>
+      <circle cx="88" cy="146" r="34.6" fill="none" stroke="#e8d3a0" stroke-opacity="0.32" stroke-width="1"/>
+    </g>
+
+    <!-- کپسول آتش‌نشانی -->
+    <g>
+      <ellipse cx="55" cy="172" rx="21" ry="5.5" fill="#000" opacity="0.35"/>
+      <path d="M40 96c0-8.5 6.5-13.5 15-13.5s15 5 15 13.5v57c0 9.5-6.5 14.5-15 14.5s-15-5-15-14.5Z" fill="url(#bottleGrad)"/>
+      <path d="M44.5 99c3.5-3.5 7-4.5 10.5-4.5v62c0 1.4-1 2.4-2.4 2.4s-2.4-1-2.4-2.4V99Z" fill="url(#shineGrad)" opacity="0.5"/>
+      <path d="M69.4 103v42" stroke="#e8d3a0" stroke-opacity="0.3" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="47" y="64" width="16" height="22" rx="3.2" fill="#a8161c"/>
+      <rect x="41" y="55" width="28" height="9.5" rx="4.2" fill="#1b1f26"/>
+      <path d="M44.5 59.5h21" stroke="#39414c" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="55" cy="81" r="7.8" fill="#eef1f4"/>
+      <circle cx="55" cy="81" r="4.9" fill="#cfdae2"/>
+      <path d="M55 81l2.8-2.8" stroke="#c01f26" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="43.5" y="111" width="23" height="33" rx="3" fill="#f7f8fa" opacity="0.95"/>
+      <path d="M55 117c3.2 5.4 6.4 7.6 6.4 11.6 0 4-2.9 7-6.4 7s-6.4-3-6.4-7c0-4 3.2-6.2 6.4-11.6Z" fill="#cf1f28"/>
+      <path d="M70 91c14 5 17 31 9 46" fill="none" stroke="#14181e" stroke-width="5" stroke-linecap="round"/>
+      <rect x="74" y="133" width="10" height="7" rx="2" fill="#2a3038" stroke="#c8a24c" stroke-opacity="0.7" stroke-width="0.9"/>
+      <path d="M74 135h10M74 138.5h10" stroke="#5c6673" stroke-width="1"/>
+    </g>
+
+    <!-- دتکتور دود -->
+    <g>
+      <ellipse cx="31" cy="168" rx="18" ry="7" fill="#0b0e12" opacity="0.5"/>
+      <ellipse cx="31" cy="165" rx="18" ry="7" fill="#dfe5ec"/>
+      <ellipse cx="31" cy="161.6" rx="18" ry="7" fill="#f9fafb"/>
+      <ellipse cx="31" cy="161.6" rx="15.5" ry="5.8" fill="none" stroke="#c8a24c" stroke-opacity="0.4" stroke-width="0.9"/>
+      <ellipse cx="31" cy="161.6" rx="5.2" ry="2" fill="#c8d0d9"/>
+      <path d="M22 160.6h-2.4M24.5 157.2h-1.8M39.5 157.2h1.8M42 160.6h2.4" stroke="#c8d0d9" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<main class="stage">
+
+  <article class="card">
+    <svg class="art" aria-hidden="true"><use href="#i-art"></use></svg>
+    <div class="art-fade" aria-hidden="true"></div>
+    <div class="seam" aria-hidden="true"></div>
+    <div class="corner" aria-hidden="true"></div>
+
+    <svg class="tex" viewBox="0 0 54 45.5" aria-hidden="true">
+      <defs>
+        <pattern id="texFlame" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-14 27 23)">
+          <path d="M4.4 3.6c.7 1.3 1.7 1.9 1.7 3a2 2 0 0 1-4 0c0-1.1.7-1.9 1.5-2.8.3-.4.6-.5.8-.2Z"
+                fill="#c8a24c" fill-opacity="0.55"/>
+        </pattern>
+        <radialGradient id="texFade" cx="0.8" cy="0.15" r="0.85">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.15"/>
+          <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.75"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
+        </radialGradient>
+      </defs>
+      <rect width="54" height="45.5" fill="url(#texFlame)" opacity="0.5"/>
+      <circle cx="54" cy="45.5" r="30" fill="none" stroke="#c8a24c" stroke-opacity="0.16" stroke-width="0.25"/>
+      <circle cx="54" cy="45.5" r="21" fill="none" stroke="#cf1f28" stroke-opacity="0.12" stroke-width="0.25"/>
+      <circle cx="54" cy="45.5" r="12" fill="none" stroke="#c8a24c" stroke-opacity="0.14" stroke-width="0.25"/>
+      <rect width="54" height="45.5" fill="url(#texFade)"/>
+    </svg>
+
+    <svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-emblem"></use></svg>
+
+    <div class="body">
+      <header class="id">
+        <div class="id__text">
+          <h1 class="name">حمید ایمانی</h1>
+          <p class="sub">کارشناس و مشاور تخصصی</p>
+          <span class="latin">FIRE SAFETY &amp; APPROVAL CONSULTANT</span>
+        </div>
+        <span class="emblem"><svg aria-hidden="true"><use href="#i-emblem"></use></svg></span>
+      </header>
+
+      <div class="ribbon">تأییدیه آتش‌نشانی و خدمات جامع ایمنی</div>
+
+      <ul class="services">
+        <li><span class="txt">اخذ و تمدید تأییدیه آتش‌نشانی</span></li>
+        <li><span class="txt">مشاوره و طراحی سیستم اعلام و اطفاء حریق</span></li>
+        <li><span class="txt">تأمین و فروش تجهیزات آتش‌نشانی</span></li>
+        <li><span class="txt">شارژ و سرویس تجهیزات آتش‌نشانی</span></li>
+        <li><span class="txt">مشاوره معماری و طراحی فضاهای ایمن</span></li>
+        <li><span class="txt">بازدید، بررسی و رفع نواقص ایمنی</span></li>
+      </ul>
+    </div>
+
+    <footer class="bar">
+      <span class="tagline">ایمنی، آرامش، اعتبار</span>
+      <span class="phones">
+        <span><svg viewBox="0 0 24 24"><path d="M6.6 3.4h2.6L10.7 7 8.9 8.5a11.6 11.6 0 0 0 6.6 6.6l1.5-1.8 3.6 1.5v2.6a2 2 0 0 1-2.1 2A15.9 15.9 0 0 1 4.6 5.5a2 2 0 0 1 2-2.1Z"/></svg><span dir="ltr">۰۹۰۲۱۷۸۵۷۴۵</span></span>
+        <span><svg viewBox="0 0 24 24"><path d="M6.6 3.4h2.6L10.7 7 8.9 8.5a11.6 11.6 0 0 0 6.6 6.6l1.5-1.8 3.6 1.5v2.6a2 2 0 0 1-2.1 2A15.9 15.9 0 0 1 4.6 5.5a2 2 0 0 1 2-2.1Z"/></svg><span dir="ltr">۰۹۱۲۱۷۸۵۷۴۵</span></span>
+      </span>
+    </footer>
+  </article>
+
+</main>
+
+</body>
+</html>
